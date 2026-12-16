@@ -28,6 +28,22 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx nuxt build
+      - name: Include the Windows SQLite engine
+        shell: pwsh
+        run: |
+          # libsql loads its native engine by platform name, which the bundler can't see, so copy it in.
+          New-Item -ItemType Directory -Force .output/server/node_modules/@libsql | Out-Null
+          Copy-Item -Recurse -Force node_modules/@libsql/win32-x64-msvc .output/server/node_modules/@libsql/
+          if (-not (Get-ChildItem .output/server/node_modules -Recurse -Filter *.node)) { throw 'SQLite engine missing from build' }
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process node -ArgumentList '.output/server/index.mjs' -PassThru -RedirectStandardOutput out.log -RedirectStandardError err.log
+          Start-Sleep 6
+          $r = Invoke-RestMethod http://localhost:3000/api/state
+          Stop-Process $p.Id -Force
+          if ($r.items.Count -lt 1) { throw 'Database did not start' }
+          Remove-Item -Recurse -Force data -ErrorAction SilentlyContinue
       - name: Stamp version
         shell: pwsh
         run: Set-Content -Path .output/version.txt -Value "build-${{ github.run_number }}" -NoNewline
