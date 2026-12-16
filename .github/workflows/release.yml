@@ -1,0 +1,34 @@
+# Builds the dashboard for Windows on every push to main and publishes it as a release.
+# The laptop's updater downloads the newest release and restarts itself.
+name: Build for the laptop
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx nuxt build
+      - name: Stamp version
+        shell: pwsh
+        run: Set-Content -Path .output/version.txt -Value "build-${{ github.run_number }}" -NoNewline
+      - name: Zip build
+        shell: pwsh
+        run: Compress-Archive -Path .output/* -DestinationPath lk-dashboard-windows.zip
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $msg = git log -1 --pretty=%s
+          gh release create "build-${{ github.run_number }}" lk-dashboard-windows.zip --title "Build ${{ github.run_number }}" --notes "$msg" --latest
