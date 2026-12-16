@@ -30,7 +30,7 @@ itself: it checks every hour, downloads the ready-made build, and restarts in a 
 laptop. Your data and settings are not touched. The installed version is shown at the bottom of the sidebar, with a
 "Check for updates" button.
 
-It needs a read-only GitHub token, entered during setup (or run `windows\set-update-token.ps1` later):
+It needs a read-only GitHub token, entered during setup (or double-click `windows\set-update-token.bat` later, then `windows\update.bat`):
 github.com → Settings → Developer settings → Fine-grained tokens → Generate new token →
 Repository access: Only select repositories → `lk-home-printing-dashboard` → Permissions: Contents → **Read-only**.
 Set the expiry as long as you like (when it expires, updates stop until you add a new one).

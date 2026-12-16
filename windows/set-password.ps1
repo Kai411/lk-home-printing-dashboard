@@ -8,5 +8,5 @@ do {
   if ($pa -ne $pb) { Write-Host "They don't match, try again." }
   elseif ($pa.Length -lt 6) { Write-Host "Use at least 6 characters." }
 } until ($pa -eq $pb -and $pa.Length -ge 6)
-Add-Content -Path (Join-Path $root ".env") -Value "LK_PASSWORD=$pa" -Encoding UTF8
+Add-Content -Path (Join-Path $root ".env") -Value "LK_PASSWORD=$pa"
 Write-Host "Password saved."
