@@ -2,7 +2,7 @@
 /* ID photo: frame one photo, then tile copies on a 4×6 in sheet at 300 dpi. Ported from the 4R print tools page. */
 const { data, makeLine, itemById } = useShop()
 const { openNew } = useOrderModal()
-const { cal, applyCal } = useCalibration()
+const { calKey, applyCal } = useCalibration()
 const { url, update, getBlob } = useSheetPreview()
 const { toast } = useToast()
 
@@ -113,7 +113,7 @@ function recordSale() {
   })])
 }
 
-watch(() => [st.p, st.w, st.h, st.margin, st.gap, st.marks, st.orient, st.limit, st.zoom, st.ox, st.oy, img.value, cal.value], render)
+watch(() => [st.p, st.w, st.h, st.margin, st.gap, st.marks, st.orient, st.limit, st.zoom, st.ox, st.oy, img.value, calKey.value], render)
 onMounted(render)
 </script>
 

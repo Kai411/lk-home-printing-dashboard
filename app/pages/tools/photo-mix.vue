@@ -2,7 +2,7 @@
 /* Photo mix: up to 8 different photos on one 4R sheet, each in a white frame with cut lines. Ported from the 4R print tools page. */
 const { data, makeLine, itemById } = useShop()
 const { openNew } = useOrderModal()
-const { cal, applyCal } = useCalibration()
+const { calKey, applyCal } = useCalibration()
 const { url, update, getBlob } = useSheetPreview()
 const { toast } = useToast()
 
@@ -75,7 +75,7 @@ function recordSale() {
   })])
 }
 
-watch(() => [items.value.length, items.value.map(i => `${i.id}:${i.rot}:${i.fit}`).join(), mx.border, mx.cut, mx.orient, mx.repeat, cal.value], render)
+watch(() => [items.value.length, items.value.map(i => `${i.id}:${i.rot}:${i.fit}`).join(), mx.border, mx.cut, mx.orient, mx.repeat, calKey.value], render)
 onMounted(render)
 </script>
 
