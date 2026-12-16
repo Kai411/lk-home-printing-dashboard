@@ -2,7 +2,8 @@
 import type { Printer } from '~/composables/useShop'
 defineProps<{ printer: Printer; compact?: boolean }>()
 const INK: Record<string, string> = {
-  black: 'oklch(30% 0.01 150)', 'photo black': 'oklch(30% 0.01 150)', 'matte black': 'oklch(38% 0.01 150)',
+  black: 'var(--ink-black)', 'photo black': 'var(--ink-black)', 'matte black': 'var(--ink-black)', k: 'var(--ink-black)', bk: 'var(--ink-black)',
+  c: 'oklch(70% 0.13 220)', m: 'oklch(60% 0.22 350)', y: 'oklch(85% 0.16 95)',
   cyan: 'oklch(70% 0.13 220)', magenta: 'oklch(60% 0.22 350)', yellow: 'oklch(85% 0.16 95)',
   'light cyan': 'oklch(82% 0.08 220)', 'light magenta': 'oklch(78% 0.12 350)', grey: 'oklch(65% 0 0)', gray: 'oklch(65% 0 0)',
   red: 'oklch(58% 0.2 27)', blue: 'oklch(55% 0.16 260)', green: 'oklch(60% 0.14 150)',
@@ -35,6 +36,8 @@ const ago = (iso: string) => {
   </div>
 </template>
 <style scoped>
+.ps { --ink-black: oklch(30% 0.01 150); }
+@media (prefers-color-scheme: dark) { .ps { --ink-black: oklch(62% 0.01 150); } }
 .ps { display: grid; gap: 10px; }
 .tanks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .tl { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }

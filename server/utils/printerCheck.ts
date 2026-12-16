@@ -9,7 +9,9 @@ export async function checkPrinter(p: any) {
     if (ink.length && ink.some(m => m.level != null)) {
       for (const m of ink) {
         const colour = colourOf(m.name)
-        let t = p.tanks.find((t: any) => t.colour.toLowerCase() === colour.toLowerCase())
+        const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
+        let t = p.tanks.find((t: any) => same(t.colour, colour)) || p.tanks.find((t: any) => same(t.colour, m.name))
+        if (t && !same(t.colour, colour)) t.colour = colour // tidy short names like "M" into "Magenta"
         if (!t) { t = { id: newId(), colour, level: 100, lowAt: 20, inkItemId: null }; p.tanks.push(t) }
         if (m.level != null) {
           // Count ink used between checks (a rise means the tank was refilled, so nothing is counted)
