@@ -47,7 +47,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0autostart.ps1" -Instal
 
 echo.
 echo [5/5] Starting it now...
-wscript "%~dp0run-hidden.vbs"
+rem Start it as you (not as administrator), so stop.bat and the updater can manage it later
+explorer.exe "%~dp0run-hidden.vbs"
 timeout /t 4 >nul
 start "" http://localhost:3000
 
