@@ -132,9 +132,6 @@ export function colourOf(name: string) {
   const s = name.toLowerCase()
   for (const c of ['photo black', 'matte black', 'light cyan', 'light magenta', 'black', 'cyan', 'magenta', 'yellow', 'grey', 'gray', 'red', 'blue', 'green'])
     if (s.includes(c)) return c.replace(/\b\w/g, m => m.toUpperCase())
-  const short: Record<string, string> = { k: 'Black', bk: 'Black', c: 'Cyan', m: 'Magenta', y: 'Yellow', lc: 'Light Cyan', lm: 'Light Magenta' }
-  const t = s.replace(/[^a-z]/g, '')
-  if (short[t]) return short[t]!
-  if (/\bbk\b|\bk\b/.test(s)) return 'Black'
+  if (/\bbk|\bk\b/.test(s)) return 'Black'
   return name.replace(/\s*(ink|cartridge|toner|tank)s?\b/gi, '').trim() || name
 }
