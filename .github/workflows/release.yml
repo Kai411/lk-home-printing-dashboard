@@ -12,11 +12,20 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # The repo uses SHA-256 git objects, which actions/checkout can't fetch yet, so download the source instead.
+      - name: Get source
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/zipball/${{ github.sha }}" > src.zip
+          Expand-Archive src.zip -DestinationPath src
+          $dir = Get-ChildItem src | Select-Object -First 1
+          Get-ChildItem $dir.FullName -Force | Move-Item -Destination . -Force
+          Remove-Item src, src.zip -Recurse -Force
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm ci
       - run: npx nuxt build
       - name: Stamp version
@@ -30,5 +39,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $msg = git log -1 --pretty=%s
-          gh release create "build-${{ github.run_number }}" lk-dashboard-windows.zip --title "Build ${{ github.run_number }}" --notes "$msg" --latest
+          $msg = "${{ github.event.head_commit.message }}".Split("`n")[0]
+          gh release create "build-${{ github.run_number }}" lk-dashboard-windows.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Build ${{ github.run_number }}" --notes "$msg" --latest
