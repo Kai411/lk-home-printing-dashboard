@@ -20,6 +20,9 @@ const winSales = computed(() => sum(inWindow.value, orderTotal))
 const winProfit = computed(() => sum(inWindow.value, orderProfit))
 const winOrders = computed(() => inWindow.value.length)
 const margin = (p: number, s: number) => (s > 0 ? Math.round((p / s) * 100) + '% margin' : 'No sales yet')
+const todayOrders = computed(() => data.value.orders.filter(o => o.date === isoDay()))
+const todaySales = computed(() => sum(todayOrders.value, orderTotal))
+const todayProfit = computed(() => sum(todayOrders.value, orderProfit))
 const unpaid = computed(() => data.value.orders.filter(o => o.status === 'unpaid'))
 const windowLabel = computed(() => RANGES.find(r => r.k === range.value)!.window)
 
@@ -52,6 +55,11 @@ const summary = (o: any) => o.lines.map((l: any) => (l.qty !== 1 ? `${qtyFmt(l.q
           <div class="eyebrow">Total nett profit</div>
           <div class="big tnum" :class="{ neg: allProfit < 0 }">{{ rm(allProfit) }}</div>
           <div class="small">All time · {{ data.orders.length }} orders · {{ rm(allSales) }} sales</div>
+        </div>
+        <div class="card kpi">
+          <div class="eyebrow">Today</div>
+          <div class="mid tnum">{{ rm(todaySales) }}</div>
+          <div class="small">{{ todayOrders.length }} {{ todayOrders.length === 1 ? 'order' : 'orders' }} · {{ rm(todayProfit) }} profit</div>
         </div>
         <div class="card kpi">
           <div class="eyebrow">Sales</div>
@@ -128,13 +136,13 @@ const summary = (o: any) => o.lines.map((l: any) => (l.qty !== 1 ? `${qtyFmt(l.q
 </template>
 
 <style scoped>
-.kpis { display: grid; grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kpis { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 12px; }
 .kpis > * { min-width: 0; }
 .kpi { padding: 16px; display: grid; gap: 4px; align-content: start; }
 .big { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
 .mid { font-size: 20px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; }
 .neg { color: var(--danger); }
-@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero, .kpi:last-child { grid-column: 1 / -1; } }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero { grid-column: 1 / -1; } }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
 @media (max-width: 1040px) { .two { grid-template-columns: minmax(0, 1fr); } }
 .side-col { display: grid; gap: 24px; }
