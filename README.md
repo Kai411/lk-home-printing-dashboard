@@ -12,7 +12,7 @@ Runs on your own Windows laptop, private to your devices. No hosted database: yo
    - ask you to choose a sign-in password (saved in `.env`),
    - let your own devices reach it through the firewall (this Wi-Fi and Tailscale only),
    - make it start by itself, with no window, whenever you sign in to Windows,
-   - start it now and open http://localhost:3000.
+   - start it now and open http://localhost:4180.
 
 It uses about 80 MB of memory and almost no CPU while idle. The printer check is one small request every 15 minutes.
 
@@ -42,10 +42,10 @@ public internet.
 
 1. Install Tailscale on the laptop (tailscale.com/download) and sign in.
 2. Install the Tailscale app on your phone and sign in with the same account.
-3. On the phone, open `http://<laptop name>:3000` (the name shown for the laptop in the Tailscale app),
-   for example `http://lk-laptop:3000`. Add it to your home screen.
+3. On the phone, open `http://<laptop name>:4180` (the name shown for the laptop in the Tailscale app),
+   for example `http://lk-laptop:4180`. Add it to your home screen.
 
-On the same Wi-Fi as the laptop you can also use `http://<laptop IP>:3000` without Tailscale.
+On the same Wi-Fi as the laptop you can also use `http://<laptop IP>:4180` without Tailscale.
 
 ## Printer ink check (Brother DCP-T530DW and other Wi-Fi printers)
 
@@ -98,6 +98,7 @@ Current scheme: Forest, with Instrument Sans + IBM Plex Mono.
 
 ## Settings (`.env`)
 
+- `LK_PORT` port for the dashboard (default 4180; 3000 is left free for other projects)
 - `LK_PASSWORD` sign-in password (no password = no sign-in, only for use on a closed network)
 - `LK_PRINTER_POLL_MIN` minutes between printer checks (default 15, 0 = off)
 - `LK_UPDATE_REPO`, `LK_UPDATE_TOKEN` automatic updates from GitHub; `LK_UPDATE_MIN` minutes between checks (default 60)
