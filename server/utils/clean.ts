@@ -25,10 +25,10 @@ export function cleanPrinters(b: any) {
     ipp: s(b.ipp, 300).trim(), model: s(b.model, 120), online: b.online === true ? true : b.online === false ? false : null,
     state: s(b.state, 20), reasons: Array.isArray(b.reasons) ? b.reasons.slice(0, 10).map((r: any) => s(r, 80)) : [],
     lastError: s(b.lastError, 200), lastPoll: s(b.lastPoll, 40), levelsReported: !!b.levelsReported, usedSince: s(b.usedSince, 40),
-    tanks: (Array.isArray(b.tanks) ? b.tanks : []).map((t: any) => ({
+    tanks: tidyTanks((Array.isArray(b.tanks) ? b.tanks : []).map((t: any) => ({
       id: s(t.id || newId(), 60), colour: s(t.colour, 40) || 'Ink', level: Math.min(100, Math.max(0, num(t.level))), lowAt: Math.min(100, Math.max(0, num(t.lowAt, 20))),
       inkItemId: t.inkItemId ? s(t.inkItemId, 60) : null, auto: !!t.auto,
       bottleCost: Math.max(0, num(t.bottleCost)), yield: Math.max(0, num(t.yield)), usedPct: Math.max(0, num(t.usedPct)),
-    })),
+    }))),
   }
 }

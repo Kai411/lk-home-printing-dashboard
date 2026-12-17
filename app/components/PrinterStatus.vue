@@ -7,7 +7,9 @@ const INK: Record<string, string> = {
   'light cyan': 'oklch(82% 0.08 220)', 'light magenta': 'oklch(78% 0.12 350)', grey: 'oklch(65% 0 0)', gray: 'oklch(65% 0 0)',
   red: 'oklch(58% 0.2 27)', blue: 'oklch(55% 0.16 260)', green: 'oklch(60% 0.14 150)',
 }
-const inkColour = (c: string) => INK[c.trim().toLowerCase()] || 'var(--ink-3)'
+const SHORT: Record<string, string> = { k: 'Black', bk: 'Black', c: 'Cyan', m: 'Magenta', y: 'Yellow', lc: 'Light Cyan', lm: 'Light Magenta' }
+const nameOf = (c: string) => SHORT[c.trim().toLowerCase()] || c
+const inkColour = (c: string) => INK[nameOf(c).toLowerCase()] || 'var(--ink-3)'
 const state = (l: number, low: number) => (l <= 0 ? 'out' : l <= low ? 'low' : 'ok')
 const ago = (iso: string) => {
   if (!iso) return 'Not checked yet'
@@ -22,10 +24,10 @@ const ago = (iso: string) => {
     <ul class="tanks">
       <li v-for="t in printer.tanks" :key="t.id" class="tank">
         <div class="tl">
-          <span class="nm">{{ t.colour }}</span>
+          <span class="nm">{{ nameOf(t.colour) }}</span>
           <span class="status" :class="'st-' + state(t.level, t.lowAt)">{{ Math.round(t.level) }}%</span>
         </div>
-        <div class="bar" role="meter" :aria-valuenow="t.level" aria-valuemin="0" aria-valuemax="100" :aria-label="`${t.colour} ink ${Math.round(t.level)}%`">
+        <div class="bar" role="meter" :aria-valuenow="t.level" aria-valuemin="0" aria-valuemax="100" :aria-label="`${nameOf(t.colour)} ink ${Math.round(t.level)}%`">
           <span :style="{ width: Math.max(0, Math.min(100, t.level)) + '%', background: inkColour(t.colour) }" />
           <i :style="{ left: t.lowAt + '%' }" :title="`Low at ${t.lowAt}%`" />
         </div>

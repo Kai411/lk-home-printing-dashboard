@@ -5,6 +5,7 @@ export async function checkPrinter(p: any) {
   try {
     const r = await queryPrinter(p.ipp)
     p.online = true; p.state = r.state; p.reasons = r.reasons; p.model = r.model || p.model || ''; p.lastError = ''
+    p.tanks = tidyTanks(p.tanks || [])
     const ink = r.markers.filter(m => !m.type || /ink|toner/i.test(m.type) || m.level != null)
     if (ink.length && ink.some(m => m.level != null)) {
       for (const m of ink) {
@@ -19,6 +20,7 @@ export async function checkPrinter(p: any) {
         if (m.low != null && m.low > 0) t.lowAt = m.low
         t.auto = true
       }
+      p.tanks = tidyTanks(p.tanks)
       p.levelsReported = true
       if (!p.usedSince) p.usedSince = now
     } else p.levelsReported = false

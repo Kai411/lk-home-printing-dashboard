@@ -132,6 +132,26 @@ export function colourOf(name: string) {
   const s = name.toLowerCase()
   for (const c of ['photo black', 'matte black', 'light cyan', 'light magenta', 'black', 'cyan', 'magenta', 'yellow', 'grey', 'gray', 'red', 'blue', 'green'])
     if (s.includes(c)) return c.replace(/\b\w/g, m => m.toUpperCase())
-  if (/\bbk|\bk\b/.test(s)) return 'Black'
+  // Brother and others often report just a letter: C, M, Y, K/BK (also LC/LM)
+  const short: Record<string, string> = { k: 'Black', bk: 'Black', c: 'Cyan', m: 'Magenta', y: 'Yellow', lc: 'Light Cyan', lm: 'Light Magenta' }
+  const bare = s.replace(/\s*(ink|cartridge|toner|tank|bottle)s?\b/g, '').replace(/[^a-z]/g, '')
+  if (short[bare]) return short[bare]
+  if (/\bbk\b|\bk\b/.test(s)) return 'Black'
   return name.replace(/\s*(ink|cartridge|toner|tank)s?\b/gi, '').trim() || name
+}
+
+/** Give every tank a full colour name and merge duplicates (e.g. a "Magenta" set up by hand and an "M" from the printer). */
+export function tidyTanks(tanks: any[]) {
+  const out: any[] = []
+  for (const t of tanks) {
+    t.colour = colourOf(String(t.colour || 'Ink'))
+    const same = out.find(o => o.colour.toLowerCase() === t.colour.toLowerCase())
+    if (!same) { out.push(t); continue }
+    // Keep the hand-set prices and links, take the printer's live reading
+    if (t.auto && !same.auto) { same.level = t.level; same.auto = true; same.lowAt = t.lowAt; same.usedPct = (same.usedPct || 0) + (t.usedPct || 0) }
+    for (const k of ['bottleCost', 'yield', 'inkItemId']) if (!same[k] && t[k]) same[k] = t[k]
+  }
+  const order = ['black', 'cyan', 'magenta', 'yellow']
+  const rank = (c: string) => { const i = order.indexOf(c.toLowerCase()); return i < 0 ? 9 : i }
+  return out.sort((a, b) => rank(a.colour) - rank(b.colour))
 }
