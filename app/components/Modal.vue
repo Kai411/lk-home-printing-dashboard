@@ -7,14 +7,20 @@ onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 watch(() => props.open, async o => {
   document.documentElement.style.overflow = o ? 'hidden' : ''
-  if (o) { await nextTick(); (panel.value?.querySelector('input,select,textarea,button:not(.close)') as HTMLElement | null)?.focus() }
+  if (!o) return
+  await nextTick()
+  // On phones, focusing a field pops the keyboard or a date picker, so just focus the dialog.
+  // On desktop, focus the first field but never a date input (it opens its picker in some browsers).
+  const touch = matchMedia('(pointer: coarse)').matches
+  const first = touch ? null : panel.value?.querySelector<HTMLElement>('input:not([type=date]),select,textarea,button:not(.close)')
+  ;(first || panel.value)?.focus({ preventScroll: true })
 })
 </script>
 <template>
   <Teleport to="body">
     <Transition name="modal">
       <div v-if="open" class="overlay" @mousedown.self="emit('close')">
-        <div ref="panel" class="panel" role="dialog" aria-modal="true" :aria-label="title" :style="{ maxWidth: width + 'px' }">
+        <div ref="panel" class="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-label="title" :style="{ maxWidth: width + 'px' }">
           <header>
             <h2>{{ title }}</h2>
             <button class="btn btn-ghost btn-icon btn-sm close" type="button" aria-label="Close" @click="emit('close')"><Icon name="x" /></button>
@@ -27,6 +33,7 @@ watch(() => props.open, async o => {
   </Teleport>
 </template>
 <style scoped>
+.panel:focus { outline: none; }
 .overlay { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; }
 .panel { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-3); max-height: calc(100dvh - 48px); display: flex; flex-direction: column; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 12px 20px; }

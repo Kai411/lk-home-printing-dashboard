@@ -86,7 +86,11 @@ async function submit() {
                   <option v-for="s in data.services" :key="s.id" :value="s.id">{{ s.name }} · {{ rm(s.price) }}</option>
                 </select>
               </label>
-              <label class="field qty"><span class="sr">Qty</span><input class="input" type="number" min="0" step="1" inputmode="decimal" :value="l.qty" aria-label="Quantity" @input="setQty(l, ($event.target as HTMLInputElement).value)"></label>
+              <div class="qty stepper" role="group" aria-label="Quantity">
+                <button type="button" class="btn btn-icon" aria-label="One less" :disabled="l.qty <= 1" @click="setQty(l, String(Math.max(1, Math.ceil(l.qty) - 1)))"><Icon name="minus" /></button>
+                <input class="input tnum" type="number" min="0" step="1" inputmode="numeric" :value="l.qty" aria-label="Quantity" @focus="($event.target as HTMLInputElement).select()" @input="setQty(l, ($event.target as HTMLInputElement).value)">
+                <button type="button" class="btn btn-icon" aria-label="One more" @click="setQty(l, String(Math.floor(l.qty) + 1))"><Icon name="plus" /></button>
+              </div>
               <label class="field price"><span class="sr">Unit price</span><div class="prefix"><em>RM</em><input v-model.number="l.unitPrice" class="input" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Unit price"></div></label>
               <div class="amt tnum">{{ rm(lineTotal(l)) }}</div>
               <button type="button" class="btn btn-ghost btn-icon btn-sm" aria-label="Remove item" @click="removeLine(i)"><Icon name="x" /></button>
@@ -146,12 +150,19 @@ async function submit() {
 .lines-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .line-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
 .line { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 8px; background: var(--surface); }
-.line-main { display: grid; grid-template-columns: minmax(0, 1fr) 72px 120px 96px auto; gap: 8px; align-items: center; }
+.line-main { display: grid; grid-template-columns: minmax(0, 1fr) auto 120px 96px auto; gap: 8px; align-items: center; }
 .amt { text-align: right; font-weight: 550; }
+.stepper { display: flex; align-items: center; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); height: var(--control-h); overflow: hidden; }
+.stepper .btn { height: 100%; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: var(--ink-2); }
+.stepper .input { width: 44px; height: 100%; border: 0; border-radius: 0; padding: 0 2px; text-align: center; font-weight: 550; background: transparent; box-shadow: none; -moz-appearance: textfield; appearance: textfield; }
+.stepper .input::-webkit-inner-spin-button, .stepper .input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper:has(.input:focus) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+.stepper .input:focus, .stepper .input:focus-visible { outline: none; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .stepper .btn:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); } }
 .custom { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 80px 90px; gap: 8px; }
 .uses { padding-left: 2px; }
 @media (max-width: 640px) {
-  .line-main { grid-template-columns: minmax(0, 1fr) 64px auto; }
+  .line-main { grid-template-columns: minmax(0, 1fr) auto auto; }
   .line-main .svc { grid-column: 1 / -1; }
   .line-main .amt { grid-column: 1; text-align: left; }
   .line-main .price { grid-column: 1; grid-row: 2; }

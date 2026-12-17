@@ -9,6 +9,7 @@ const P: Record<string, string> = {
   id: 'M4 5h16v14H4zM9 10.5a2 2 0 1 0 0-.01M6.5 16c.6-1.6 1.6-2.5 2.5-2.5s1.9.9 2.5 2.5M14 9h4M14 13h3',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
   x: 'M6 6l12 12M18 6 6 18',
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
