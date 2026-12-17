@@ -31,3 +31,12 @@ export const n = (v: unknown, d = 0) => {
   const x = typeof v === 'number' ? v : parseFloat(String(v))
   return Number.isFinite(x) ? x : d
 }
+
+/** Choices for "warn at" dropdowns: 5, 10, 15, 20, then steps of 10 (and bigger steps for stock counts). Keeps an existing odd value in the list. */
+export function warnSteps(max: number, current?: number) {
+  const out = [0, 5, 10, 15, 20]
+  for (let v = 30; v <= Math.min(max, 100); v += 10) out.push(v)
+  for (const v of [150, 200, 250, 300, 400, 500, 750, 1000]) if (v <= max) out.push(v)
+  if (current != null && Number.isFinite(current) && !out.includes(current)) out.push(current)
+  return out.sort((a, b) => a - b)
+}

@@ -98,7 +98,7 @@ async function doRestock() {
         </div>
         <div class="grid-2">
           <label class="field"><span>In stock now ({{ editing.unit || 'unit' }}s)</span><input v-model.number="editing.stock" class="input" type="number" step="1"></label>
-          <label class="field"><span>Warn when at or below</span><input v-model.number="editing.lowAt" class="input" type="number" min="0" step="1"></label>
+          <label class="field"><span>Warn when at or below</span><select v-model.number="editing.lowAt" class="select"><option v-for="v in warnSteps(1000, editing.lowAt)" :key="v" :value="v">{{ v ? `${v} ${editing.unit || 'unit'}s` : 'Off' }}</option></select></label>
         </div>
         <p class="small">Cost per {{ editing.unit || 'unit' }}: <b class="ink2">RM {{ costPerUnit(editing).toFixed(3) }}</b>. Use Restock instead of editing the count when you buy more, so it shows in your spending.</p>
       </form>

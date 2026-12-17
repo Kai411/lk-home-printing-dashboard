@@ -152,7 +152,7 @@ const low = (p: Printer) => p.tanks.filter(t => t.level <= t.lowAt)
               <input v-model="t.colour" class="input" aria-label="Colour">
               <input v-model.number="t.bottleCost" class="input" type="number" min="0" step="0.5" inputmode="decimal" aria-label="Bottle price RM">
               <input v-model.number="t.yield" class="input" type="number" min="0" step="100" aria-label="Pages per bottle">
-              <input v-model.number="t.lowAt" class="input" type="number" min="0" max="100" step="5" aria-label="Warn at percent">
+              <select v-model.number="t.lowAt" class="select" aria-label="Warn at percent"><option v-for="v in warnSteps(90, t.lowAt)" :key="v" :value="v">{{ v ? v + '%' : 'Off' }}</option></select>
               <select v-model="t.inkItemId" class="select" aria-label="Linked ink bottle"><option :value="null">Not linked</option><option v-for="it in data.items" :key="it.id" :value="it.id">{{ it.name }}</option></select>
               <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Remove tank" @click="setup.tanks.splice(i, 1)"><Icon name="x" /></button>
             </li>
