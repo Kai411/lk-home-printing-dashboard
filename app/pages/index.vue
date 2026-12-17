@@ -19,12 +19,15 @@ const allSales = computed(() => sum(data.value.orders, orderTotal))
 const winSales = computed(() => sum(inWindow.value, orderTotal))
 const winProfit = computed(() => sum(inWindow.value, orderProfit))
 const winOrders = computed(() => inWindow.value.length)
-const margin = (p: number, s: number) => (s > 0 ? Math.round((p / s) * 100) + '% margin' : 'No sales yet')
+const monthOrders = computed(() => data.value.orders.filter(o => o.date.startsWith(isoDay().slice(0, 7))))
+const monthSales = computed(() => sum(monthOrders.value, orderTotal))
+const monthProfit = computed(() => sum(monthOrders.value, orderProfit))
 const todayOrders = computed(() => data.value.orders.filter(o => o.date === isoDay()))
 const todaySales = computed(() => sum(todayOrders.value, orderTotal))
 const todayProfit = computed(() => sum(todayOrders.value, orderProfit))
 const unpaid = computed(() => data.value.orders.filter(o => o.status === 'unpaid'))
 const windowLabel = computed(() => RANGES.find(r => r.k === range.value)!.window)
+const windowShort = computed(() => RANGES.find(r => r.k === range.value)!.label)
 
 const recent = computed(() => data.value.orders.slice(0, 8))
 const lowItems = computed(() => data.value.items.filter(i => stockState(i) !== 'ok'))
@@ -62,14 +65,14 @@ const summary = (o: any) => o.lines.map((l: any) => (l.qty !== 1 ? `${qtyFmt(l.q
           <div class="small">{{ todayOrders.length }} {{ todayOrders.length === 1 ? 'order' : 'orders' }} · {{ rm(todayProfit) }} profit</div>
         </div>
         <div class="card kpi">
-          <div class="eyebrow">Sales</div>
+          <div class="eyebrow">Sales · {{ windowShort }}</div>
           <div class="mid tnum">{{ rm(winSales) }}</div>
-          <div class="small">{{ windowLabel }}</div>
+          <div class="small">{{ rm(monthSales) }} this month</div>
         </div>
         <div class="card kpi">
-          <div class="eyebrow">Nett profit</div>
+          <div class="eyebrow">Profit · {{ windowShort }}</div>
           <div class="mid tnum" :class="{ neg: winProfit < 0 }">{{ rm(winProfit) }}</div>
-          <div class="small">{{ margin(winProfit, winSales) }}</div>
+          <div class="small">{{ rm(monthProfit) }} this month</div>
         </div>
         <div class="card kpi">
           <div class="eyebrow">Orders</div>
