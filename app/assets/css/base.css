@@ -1,6 +1,8 @@
 /* Base styles and shared components (calm UI). Colours come only from tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+/* No double-tap zoom on buttons (fast taps on + / − were zooming on iPhone) */
+button, a, .btn, input, select, label { touch-action: manipulation; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 400 14px/1.5 var(--font-sans);

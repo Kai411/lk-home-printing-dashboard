@@ -9,7 +9,7 @@ export default defineNuxtConfig({
       title: 'LK Home Printing',
       htmlAttrs: { lang: 'en' },
       meta: [
-        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover' },
         { name: 'description', content: 'Sales, stock and 4R print tools for LK Home Printing' },
       ],
       link: [
